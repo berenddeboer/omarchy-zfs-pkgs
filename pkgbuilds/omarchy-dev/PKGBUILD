@@ -1,8 +1,8 @@
 # Maintainer: Berend de Boer <berend@pobox.com>
 pkgname='omarchy-dev'
-pkgver=4.0.0.r847.g4de185b
-pkgrel=2
-_pkgver_base=4.6.0rc2
+pkgver=4.6.0.zfs.r4483.g78d1d70
+pkgrel=1
+_pkgver_base=4.6.0
 _pkgver_base_tag=v3.8.2
 pkgdesc='Omarchy quattro-on-zfs runtime (private ZFS fork)'
 arch=('x86_64' 'aarch64')
@@ -70,6 +70,8 @@ makedepends=(
   'git'
 )
 
+install='omarchy-dev.install'
+
 # Source: quattro branch tip by default; set OMARCHY_SRC=/path/to/checkout
 # to build from a local source tree instead (mirrors omarchy-zsh/omarchy-fish DX).
 if [[ -n "${OMARCHY_SRC:-}" ]]; then
@@ -99,6 +101,7 @@ prepare() {
     rm -rf "$srcdir/omarchy"
     mkdir -p "$srcdir/omarchy"
     cp -a "${OMARCHY_SRC}/." "$srcdir/omarchy/"
+    chmod -R u+rwX,go=rX "$srcdir/omarchy"
   fi
 }
 

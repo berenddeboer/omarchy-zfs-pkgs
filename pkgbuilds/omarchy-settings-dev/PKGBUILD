@@ -1,8 +1,8 @@
 # Maintainer: Berend de Boer <berend@pobox.com>
 pkgname='omarchy-settings-dev'
-pkgver=4.0.0.zfs.r2586.g0e96feb
-pkgrel=3
-_pkgver_base=4.6.0rc2
+pkgver=4.6.0.zfs.r4483.g78d1d70
+pkgrel=1
+_pkgver_base=4.6.0
 _pkgver_base_tag=v3.8.2
 pkgdesc='Omarchy quattro-on-zfs settings (private ZFS fork)'
 arch=('x86_64' 'aarch64')
@@ -137,6 +137,7 @@ prepare() {
     rm -rf "$srcdir/omarchy"
     mkdir -p "$srcdir/omarchy"
     cp -a "${OMARCHY_SRC}/." "$srcdir/omarchy/"
+    chmod -R u+rwX,go=rX "$srcdir/omarchy"
   fi
 }
 
