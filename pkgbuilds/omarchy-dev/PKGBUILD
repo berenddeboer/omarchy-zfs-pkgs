@@ -1,8 +1,8 @@
 # Maintainer: Berend de Boer <berend@pobox.com>
 pkgname='omarchy-dev'
-pkgver=4.6.0.zfs.r4483.g78d1d70
+pkgver=4.6.1.zfs.r4521.g6c8c640
 pkgrel=1
-_pkgver_base=4.6.0
+_pkgver_base=4.6.1
 _pkgver_base_tag=v3.8.2
 pkgdesc='Omarchy quattro-on-zfs runtime (private ZFS fork)'
 arch=('x86_64' 'aarch64')
